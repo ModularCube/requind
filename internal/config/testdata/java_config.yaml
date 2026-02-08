@@ -1,0 +1,21 @@
+name: order-service
+
+build:
+  driver: docker
+  dockerfile: Dockerfile
+  target: builder
+  extract:
+    - source: /app/target/app.jar
+      dest: app.jar
+
+runtime:
+  entrypoint: java
+  args: ["-jar", "app.jar", "--spring.profiles.active=prod"]
+  env:
+    JAVA_OPTS: "-Xmx512m"
+  capabilities:
+    - CAP_NET_BIND_SERVICE
+
+shared:
+  - logs
+  - data

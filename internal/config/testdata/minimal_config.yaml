@@ -1,0 +1,10 @@
+name: minimal-app
+
+build:
+  driver: docker
+  dockerfile: Dockerfile
+  extract:
+    - source: /app/bin
+
+runtime:
+  entrypoint: ./bin

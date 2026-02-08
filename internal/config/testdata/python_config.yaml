@@ -1,0 +1,23 @@
+name: backend
+
+build:
+  driver: docker
+  dockerfile: Dockerfile
+  extract:
+    - source: /app
+      dest: app
+    - source: /deps
+      dest: site-packages
+    - source: /usr/local/bin/python3
+      dest: python3
+      mode: "0755"
+
+runtime:
+  entrypoint: ./python3
+  args: ["-m", "uvicorn", "app.main:app", "--host", "0.0.0.0"]
+  env:
+    PYTHONPATH: "${RELEASE_PATH}/artifact/site-packages"
+    PORT: "8000"
+  env_file: shared/secrets.env
+  user: backend
+  group: backend

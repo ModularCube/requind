@@ -1,0 +1,27 @@
+name: web-app
+
+build:
+  driver: docker
+  dockerfile: Dockerfile
+  extract:
+    - source: /app/dist
+      dest: dist
+    - source: /app/node_modules
+      dest: node_modules
+  timeout: 15m
+  build_args:
+    NODE_ENV: production
+
+runtime:
+  entrypoint: node
+  args: ["dist/index.js"]
+  working_dir: "."
+  env:
+    NODE_ENV: production
+    PORT: "3000"
+
+deploy:
+  verify:
+    type: http
+    timeout: 30s
+  keep_releases: 5

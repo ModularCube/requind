@@ -1,0 +1,15 @@
+name: api-server
+
+build:
+  driver: docker
+  dockerfile: Dockerfile
+  target: builder                 # Собирать stage "builder"
+  extract:
+    - source: /app/server         # Бинарник в контейнере
+      dest: server
+      mode: "0755"
+
+runtime:
+  entrypoint: ./server
+  env:
+    PORT: "8080"
